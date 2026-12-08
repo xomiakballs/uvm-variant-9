@@ -1,0 +1,18 @@
+program:
+  # Исходные элементы с адреса 300.
+  - {op: load, dst: 1, value: -25}
+  - {op: write, addr: 300, src: 1}
+  - {op: load, dst: 1, value: 0}
+  - {op: write, addr: 301, src: 1}
+  - {op: load, dst: 1, value: 42}
+  - {op: write, addr: 302, src: 1}
+  # R[0] хранит адрес элемента, R[2] получает его знак.
+  - {op: load, dst: 0, value: 300}
+  - {op: sgn, dst: 2, ptr: 0}
+  - {op: write, addr: 320, src: 2}
+  - {op: load, dst: 0, value: 301}
+  - {op: sgn, dst: 2, ptr: 0}
+  - {op: write, addr: 321, src: 2}
+  - {op: load, dst: 0, value: 302}
+  - {op: sgn, dst: 2, ptr: 0}
+  - {op: write, addr: 322, src: 2}

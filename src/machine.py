@@ -9,6 +9,7 @@ BYTE_MAX = 255
 LOAD = FORMATS["load"].opcode
 READ = FORMATS["read"].opcode
 WRITE = FORMATS["write"].opcode
+SGN = FORMATS["sgn"].opcode
 
 
 def check_address(address):
@@ -57,8 +58,9 @@ class Machine:
             self.registers[c] = self.read(self.registers[rest[0]] + b)
         elif opcode == WRITE:
             self.memory[b] = self.registers[c]
-        else:
-            raise ValueError("операция не реализована")
+        elif opcode == SGN:
+            value = self.read(self.registers[c])
+            self.registers[b] = (value > 0) - (value < 0)
 
     def run(self):
         """Исполняет команды до конца загруженной программы."""
