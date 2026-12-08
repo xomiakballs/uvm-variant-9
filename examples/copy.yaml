@@ -1,0 +1,14 @@
+program:
+  - {op: load, dst: 1, value: 7}
+  - {op: write, addr: 200, src: 1}
+  - {op: load, dst: 1, value: -2}
+  - {op: write, addr: 201, src: 1}
+  - {op: load, dst: 1, value: 11}
+  - {op: write, addr: 202, src: 1}
+  - {op: load, dst: 0, value: 200}
+  - {op: read, offset: 0, dst: 2, base: 0}
+  - {op: write, addr: 220, src: 2}
+  - {op: read, offset: 1, dst: 2, base: 0}
+  - {op: write, addr: 221, src: 2}
+  - {op: read, offset: 2, dst: 2, base: 0}
+  - {op: write, addr: 222, src: 2}

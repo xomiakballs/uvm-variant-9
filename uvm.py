@@ -1,6 +1,7 @@
 """Ассемблер учебной виртуальной машины."""
 
 import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -8,6 +9,7 @@ import yaml
 
 from src.assembler import parse_program
 from src.codec import encode
+from src.machine import Machine
 
 
 def assemble(args):
@@ -24,6 +26,14 @@ def assemble(args):
     print(f"Команд: {len(program)}")
 
 
+def interpret(args):
+    """Выполняет программу и сохраняет выбранные ячейки памяти в JSON."""
+    machine = Machine(args.binary.read_bytes())
+    machine.run()
+    dump = machine.dump(*args.addresses)
+    args.output.write_text(json.dumps(dump, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     """Обрабатывает аргументы командной строки."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -34,6 +44,12 @@ def main():
     asm.add_argument("--test", action="store_true")
     asm.add_argument("--fields", action="store_true")
     asm.set_defaults(action=assemble)
+    run = commands.add_parser("run", help="выполнить двоичную программу")
+    run.add_argument("binary", type=Path)
+    run.add_argument("output", type=Path)
+    run.add_argument("--range", dest="addresses", type=int, nargs=2,
+                     metavar=("FIRST", "LAST"), required=True)
+    run.set_defaults(action=interpret)
     args = parser.parse_args()
     try:
         args.action(args)
