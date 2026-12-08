@@ -2,7 +2,7 @@
 
 import unittest
 
-from test_machine import run_example
+from tests.test_machine import run_example
 
 
 class SignTests(unittest.TestCase):
