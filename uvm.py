@@ -7,14 +7,21 @@ import sys
 import yaml
 
 from src.assembler import parse_program
+from src.codec import encode
 
 
 def assemble(args):
-    """Разбирает исходный файл и показывает поля в режиме тестирования."""
+    """Записывает байт-код и по запросу показывает поля или байты."""
     program = parse_program(args.source.read_text(encoding="utf-8-sig"))
-    if args.test:
+    chunks = [encode(fields) for fields in program]
+    args.output.write_bytes(b"".join(chunks))
+    if args.fields:
         for fields in program:
             print(", ".join(f"{k}={v}" for k, v in zip("ABCD", fields)))
+    if args.test:
+        for chunk in chunks:
+            print(", ".join(f"0x{byte:02X}" for byte in chunk))
+    print(f"Команд: {len(program)}")
 
 
 def main():
@@ -25,6 +32,7 @@ def main():
     asm.add_argument("source", type=Path)
     asm.add_argument("output", type=Path)
     asm.add_argument("--test", action="store_true")
+    asm.add_argument("--fields", action="store_true")
     asm.set_defaults(action=assemble)
     args = parser.parse_args()
     try:

@@ -5,7 +5,7 @@
 
 ```
 python -m pip install -r requirements.txt
-python uvm.py asm examples/spec.yaml spec.bin --test
+python uvm.py asm examples/spec.yaml spec.bin --fields --test
 python -m unittest discover -s tests -v
 ```
 
@@ -23,3 +23,8 @@ python -m unittest discover -s tests -v
 В `src/isa.py` перечислены коды операций, размеры команд и полей.
 `parse_program` и `parse_instruction` в `src/assembler.py` проверяют YAML
 и возвращают кортежи числовых полей в порядке A, B, C, D.
+
+`encode` в `src/codec.py` помещает A в младшие три бита и добавляет
+остальные поля сдвигами. Младший байт записывается первым (little-endian).
+Ассемблер выводит число команд. Ключ `--fields` показывает поля,
+а `--test` печатает байты каждой команды отдельной строкой.
