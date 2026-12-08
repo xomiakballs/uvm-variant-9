@@ -1,0 +1,5 @@
+program:
+  - {op: load, dst: 88, value: 98}
+  - {op: read, offset: 137, dst: 14, base: 4}
+  - {op: write, addr: 333, src: 69}
+  - {op: sgn, dst: 85, ptr: 3}

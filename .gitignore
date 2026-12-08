@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.bin
+*.dump.json
+.venv/
+.vscode/
+.idea/
